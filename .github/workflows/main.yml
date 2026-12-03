@@ -35,8 +35,8 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-            dist/snake-zoroark.svg?color_snake=#e0344c&color_dots=#1a1519,#4a1520,#7d1426,#c22a40,#ff6b7d&color_dot_border=#1b1f230a
-            dist/snake-n.svg?color_snake=#1d5a37&color_dots=#ebedf0,#cfe9d5,#9fd3ae,#5fb47d,#2a7d4c
+            dist/snake-n-dark.svg?color_snake=#e6c878&color_dots=#161b22,#24414c,#2a6e2a,#5fb83f,#c4ef86&color_dot_border=#1b1f230a
+            dist/snake-n.svg?color_snake=#c9a14a&color_dots=#ebedf0,#d7f3b5,#a8e06a,#5fb83f,#2a6e2a
             dist/snake-purple.svg?color_snake=#7c3aed&color_dots=#ebedf0,#e9d5ff,#c4b5fd,#8b5cf6,#5b21b6
             dist/snake-purple-dark.svg?color_snake=#e9d5ff&color_dots=#161b22,#3b0764,#6d28d9,#8b5cf6,#c4b5fd&color_dot_border=#1b1f230a
         env:
