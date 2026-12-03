@@ -1,5 +1,5 @@
 <a href="https://renan-pontes.github.io">
-  <img src="assets/header.svg" width="100%" alt="Renan Pontes — Ethical Hacker → CEO @ Request.Coffee. Forense digital, OSINT e desenvolvimento seguro." />
+  <img src="assets/header.svg" width="100%" alt="Renan Pontes. Comecei na perícia digital, hoje toco a Request.Coffee." />
 </a>
 
 <p>
@@ -19,15 +19,15 @@ segurança desde a arquitetura.
 
 <sub>🇺🇸 Forensics → software engineering → threat intel → CEO of Request.Coffee, a Brazilian cybersecurity hub (CTF labs, consulting, training). Full bilingual version on the <a href="https://renan-pontes.github.io/?lang=en">portfolio</a>.</sub>
 
-<img src="assets/marquee.svg" width="100%" alt="Ethical Hacking & Pentest · DFIR · OSINT & Threat Intelligence · Desenvolvimento Seguro · Malware & Cloud Security · Treinamentos & CTF" />
+<img src="assets/marquee.svg" width="100%" alt="Pentest, forense, OSINT, desenvolvimento seguro, malware e nuvem, treinamento e CTF" />
 
 ### `01` agora
 
 ```console
 renan@request:~$ cat agora.txt
-empresa    Request.Coffee — Top 5 cyber no Brasil (The Manifest)
+empresa    Request.Coffee, Top 5 cyber no Brasil pela The Manifest
 pilares    Request Labs (CTF, patente depositada) · consultoria · comunidade & eventos
-estudando  Engenharia de Software · Ciência da Computação
+estudando  Eng. de Software e Ciência da Computação @ Cruzeiro do Sul
 status     aberto a projetos, palestras e parcerias ☕
 ```
 
@@ -36,9 +36,9 @@ status     aberto a projetos, palestras e parcerias ☕
 | quando | o quê | onde |
 | :-- | :-- | :-- |
 | 2025 → hoje | **CEO & Co-fundador** | Request.Coffee |
-| 2024 | **Investigative Analyst** — inteligência digital e identificação de ameaças | LIT — Inteligência e Tecnologia |
-| 2022 – 2024 | **Software Engineer** — detecção de tráfego malicioso, alertas com CloudTrail | Ventura ERM |
-| 2021 – 2024 | **Digital Forensics Analyst** — ransomware, dados exfiltrados como evidência (IPED, AXIOM) | Ventura ERM |
+| 2024 | **Investigative Analyst**: inteligência digital e identificação de ameaças | LIT Inteligência e Tecnologia |
+| 2022 – 2024 | **Software Engineer**: detecção de tráfego malicioso, alertas com CloudTrail | Ventura ERM |
+| 2021 – 2024 | **Digital Forensics Analyst**: ransomware, dados exfiltrados como evidência (IPED, AXIOM) | Ventura ERM |
 
 ### `03` coisas que fiz em aberto
 
@@ -81,9 +81,9 @@ status     aberto a projetos, palestras e parcerias ☕
 <summary><b>+ mais projetos</b> &nbsp;<sub>(e por que a maior parte não tá aqui)</sub></summary>
 <br>
 
-- **[FATE Forge](https://github.com/Renan-Pontes/RPG-FATE-FICHAEREGISTRO)** — mesa do mestre pra FATE Acelerado · `React` `Django`
-- **[CRUZ](https://github.com/Renan-Pontes/CRUZ)** — farmácia feita no hackathon da Cruzeiro do Sul · `React` `TypeScript` `Django`
-- **[SITE-IASD](https://github.com/Renan-Pontes/SITE-IASD)** — gestão de programação de igreja · `React` `Tailwind` `Django`
+- **[FATE Forge](https://github.com/Renan-Pontes/RPG-FATE-FICHAEREGISTRO)**: mesa do mestre pra FATE Acelerado · `React` `Django`
+- **[CRUZ](https://github.com/Renan-Pontes/CRUZ)**: farmácia feita no hackathon da Cruzeiro do Sul · `React` `TypeScript` `Django`
+- **[SITE-IASD](https://github.com/Renan-Pontes/SITE-IASD)**: gestão de programação de igreja · `React` `Tailwind` `Django`
 
 🔒 O grosso do trabalho de segurança é privado: plataforma de inteligência OSINT, motor de grafos pra
 investigação, detecção de fraude interna e a Request Cup (arena de CTF ao vivo). No

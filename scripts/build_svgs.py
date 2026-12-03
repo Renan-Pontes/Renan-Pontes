@@ -92,15 +92,15 @@ def header():
     W, H = 1200, 504
     renan, _ = text_path('Renan', 150, 52, 215, 600, -0.065)
     pontes, _ = text_path('Pontes', 150, 52, 345, 600, -0.065)
-    tag1, _ = text_path('De Hacker Ético a CEO — segurança ofensiva,', 22, 58, 398, 400, -0.01)
-    tag2, _ = text_path('forense digital e software seguro.', 22, 58, 426, 400, -0.01)
-    roles = ['Ethical Hacker → CEO @ Request.Coffee', 'Forense Digital & Resposta a Incidentes',
-             'OSINT · Threat Intelligence', 'Desenvolvimento de Software Seguro', 'CTF Labs & Treinamentos em Cyber']
+    tag1, _ = text_path('Comecei na perícia digital, hoje toco', 22, 58, 398, 400, -0.01)
+    tag2, _ = text_path('uma empresa de segurança.', 22, 58, 426, 400, -0.01)
+    roles = ['ethical hacker virou CEO', 'forense digital e resposta a incidente',
+             'OSINT e threat intel', 'software seguro', 'CTF e treinamento']
     n, dur = len(roles), 3.2
     role_txt = ''.join(
         f'<text class="role" style="animation-delay:{i * dur:.1f}s" x="58" y="462">→ {esc(r)}</text>' for i, r in enumerate(roles))
     ax, ay, asz = 712, 40, 420
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Renan Pontes — Ethical Hacker → CEO @ Request.Coffee">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Renan Pontes, CEO da Request.Coffee">
 <style>
   .lo{{fill:{VI};opacity:.42}} .mid{{fill:{VI};opacity:.85}} .hi{{fill:{PAPER}}}
   .mono{{font-family:{MONO};font-size:15px}}
@@ -142,8 +142,8 @@ def header():
 
 def marquee():
     W, H = 1200, 84
-    words = ['Ethical Hacking & Pentest', 'DFIR — Forense & Resposta', 'OSINT & Threat Intelligence',
-             'Desenvolvimento Seguro', 'Malware & Cloud Security', 'Treinamentos & CTF', 'Request.Coffee']
+    words = ['Pentest e ethical hacking', 'Forense e resposta a incidente', 'OSINT e threat intel',
+             'Desenvolvimento seguro', 'Malware e nuvem', 'Treinamento e CTF', 'Request.Coffee']
     paths, stars, x = [], [], 0.0
     for w in words:
         d, adv = text_path(w, 40, x, 56, 600, -0.04)
