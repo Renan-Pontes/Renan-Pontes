@@ -1,119 +1,19 @@
 <a href="https://renan-pontes.github.io">
-  <img src="assets/header.svg" width="100%" alt="Renan Pontes. Comecei na perícia digital, hoje toco a Request.Coffee." />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg" />
+    <img src="assets/header-light.svg" width="100%" alt="Renan Pontes. Comecei na perícia digital, hoje toco uma empresa de segurança." />
+  </picture>
 </a>
 
-<p>
-  <a href="https://renan-pontes.github.io"><b>portfólio ↗</b></a> &nbsp;/&nbsp;
-  <a href="https://www.linkedin.com/in/repontes/">linkedin</a> &nbsp;/&nbsp;
-  <a href="https://request.coffee">request.coffee</a> &nbsp;/&nbsp;
-  <a href="https://www.instagram.com/renan.pontes/">instagram</a> &nbsp;/&nbsp;
-  <a href="https://www.youtube.com/channel/UCYScuuI3Ov2-TOJLleph9eA">youtube</a> &nbsp;/&nbsp;
-  <a href="https://www.tiktok.com/@hackyrinth">tiktok</a> &nbsp;/&nbsp;
-  <a href="mailto:pontesrenan357@gmail.com">e-mail</a>
-</p>
+Passei os primeiros anos na perícia digital, investigando ransomware e vazamento de dados. Daí fui pro código, escrevendo as ferramentas de detecção que eu queria ter na perícia, e depois passei um tempo com inteligência investigativa. Hoje toco a **[Request.Coffee](https://request.coffee)** com meu sócio: treinamento de segurança ofensiva com laboratório de CTF próprio, consultoria e software.
 
-Comecei investigando intrusão, ransomware e vazamento de dados. Levei isso pra engenharia de software,
-automatizando detecção de ameaças com Python e AWS, e depois pra inteligência investigativa. Hoje sou
-**CEO da [Request.Coffee](https://request.coffee)**: treinamento ofensivo de verdade e software feito com
-segurança desde a arquitetura.
+Aqui no GitHub fica o que eu faço por diversão: [Sábado Games](https://sabadogames.app) (jogo de festa com o celular de controle), [Forja de Heróis](https://rpg-d-d-5e-fichas-easy.vercel.app) (fichas de D&D 5e com telão), um [deck builder de Magic](https://github.com/Renan-Pontes/MTG-DeckBuilder) e um [gerador de spritesheet com IA local](https://github.com/Renan-Pontes/SpriteSheetCreator_WithAI). O trabalho de cliente é privado, mas tem um resumo de cada um no [portfólio](https://renan-pontes.github.io/#projects).
 
-<sub>🇺🇸 Forensics → software engineering → threat intel → CEO of Request.Coffee, a Brazilian cybersecurity hub (CTF labs, consulting, training). Full bilingual version on the <a href="https://renan-pontes.github.io/?lang=en">portfolio</a>.</sub>
-
-<img src="assets/marquee.svg" width="100%" alt="Pentest, forense, OSINT, desenvolvimento seguro, malware e nuvem, treinamento e CTF" />
-
-### `01` agora
-
-```console
-renan@request:~$ cat agora.txt
-empresa    Request.Coffee, Top 5 cyber no Brasil pela The Manifest
-pilares    Request Labs (CTF, patente depositada) · consultoria · comunidade & eventos
-estudando  Eng. de Software e Ciência da Computação @ Cruzeiro do Sul
-status     aberto a projetos, palestras e parcerias ☕
-```
-
-### `02` trajetória
-
-| quando | o quê | onde |
-| :-- | :-- | :-- |
-| 2025 → hoje | **CEO & Co-fundador** | Request.Coffee |
-| 2024 | **Investigative Analyst**: inteligência digital e identificação de ameaças | LIT Inteligência e Tecnologia |
-| 2022 – 2024 | **Software Engineer**: detecção de tráfego malicioso, alertas com CloudTrail | Ventura ERM |
-| 2021 – 2024 | **Digital Forensics Analyst**: ransomware, dados exfiltrados como evidência (IPED, AXIOM) | Ventura ERM |
-
-### `03` coisas que fiz em aberto
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-**[Sábado Games](https://github.com/Renan-Pontes/SabadoGamesForUS)** · [jogar ↗](https://sabadogames.app)<br>
-<sub>party games: a TV vira tabuleiro, o celular vira controle. até 15 pessoas.</sub><br>
-<sub><code>React</code> <code>TypeScript</code> <code>Django</code> <code>PostgreSQL</code></sub>
-
-</td>
-<td width="50%" valign="top">
-
-**[Forja de Heróis](https://github.com/Renan-Pontes/RPG-D-D-5e-fichas-Easy)** · [demo ↗](https://rpg-d-d-5e-fichas-easy.vercel.app)<br>
-<sub>fichas de D&D 5e com campanhas, painel do mestre e telão.</sub><br>
-<sub><code>React</code> <code>Three.js</code> <code>Django</code></sub>
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-**[SpriteSheet Creator](https://github.com/Renan-Pontes/SpriteSheetCreator_WithAI)**<br>
-<sub>sprite sheets pra jogos com IA generativa, rodando 100% local.</sub><br>
-<sub><code>Python</code> <code>PyTorch</code> <code>Diffusers</code></sub>
-
-</td>
-<td valign="top">
-
-**[MTG Deck Builder](https://github.com/Renan-Pontes/MTG-DeckBuilder)**<br>
-<sub>decks de Magic com detecção de combos e curva de mana.</sub><br>
-<sub><code>Node.js</code> <code>Express</code> <code>Scryfall API</code></sub>
-
-</td>
-</tr>
-</table>
-
-<details>
-<summary><b>+ mais projetos</b> &nbsp;<sub>(e por que a maior parte não tá aqui)</sub></summary>
-<br>
-
-- **[FATE Forge](https://github.com/Renan-Pontes/RPG-FATE-FICHAEREGISTRO)**: mesa do mestre pra FATE Acelerado · `React` `Django`
-- **[CRUZ](https://github.com/Renan-Pontes/CRUZ)**: farmácia feita no hackathon da Cruzeiro do Sul · `React` `TypeScript` `Django`
-- **[SITE-IASD](https://github.com/Renan-Pontes/SITE-IASD)**: gestão de programação de igreja · `React` `Tailwind` `Django`
-
-🔒 O grosso do trabalho de segurança é privado: plataforma de inteligência OSINT, motor de grafos pra
-investigação, detecção de fraude interna e a Request Cup (arena de CTF ao vivo). No
-[portfólio](https://renan-pontes.github.io/#projects) tem cada um descrito, sem nome de cliente nem dado real.
-
-</details>
-
-### `04` stack
-
-| área | o que eu uso |
-| :-- | :-- |
-| **segurança** | Pentest · DFIR · OSINT · Threat Intel · Malware Analysis · Secure Coding · IPED · Magnet AXIOM · Kali |
-| **linguagens** | Python · TypeScript · JavaScript · C · Java · Go · Bash · PowerShell |
-| **web** | React · Next.js · Vite · Tailwind · Three.js · Node.js · Express · Django · FastAPI · Flask |
-| **dados & infra** | PostgreSQL · SQLite · MongoDB · Docker · AWS · Linux · GitHub Actions · Vercel · PyTorch |
-
-### `05` contribuições
+**[portfólio](https://renan-pontes.github.io)** · [linkedin](https://www.linkedin.com/in/repontes/) · [request.coffee](https://request.coffee) · [instagram](https://www.instagram.com/renan.pontes/) · [youtube](https://www.youtube.com/channel/UCYScuuI3Ov2-TOJLleph9eA) · [tiktok](https://www.tiktok.com/@hackyrinth) · [e-mail](mailto:pontesrenan357@gmail.com)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Renan-Pontes/Renan-Pontes/output/snake-purple-dark.svg" />
   <img width="100%" src="https://raw.githubusercontent.com/Renan-Pontes/Renan-Pontes/output/snake-purple.svg" alt="Snake roxa comendo minhas contribuições" />
 </picture>
 
-<details>
-<summary><b>🏁 tem uma flag escondida no portfólio</b></summary>
-<br>
-
-Abre o [portfólio](https://renan-pontes.github.io/#about), vai no terminal da seção *Sobre* e começa por `ls -a`.
-Achou? `submit <flag>` e me manda um print.
-
-</details>
-
-<sub>fora do terminal: mergulho · violão · mestre de RPG · Magic · cosplay · café (muito)</sub>
+<sub>🏁 tem uma flag escondida no terminal do [portfólio](https://renan-pontes.github.io/#about). começa por `ls -a`.</sub>

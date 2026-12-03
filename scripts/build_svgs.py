@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate the README SVGs (header + marquee) in the same style as the portfolio.
+"""Generate the README header (dark + light) in the same style as the portfolio.
 
-GitHub renders README SVGs as <img>, which can't load web fonts, so display text
-is converted to outlines from Space Grotesk. The portrait is the same ASCII
-treatment as the site's hero.
+GitHub renders README SVGs as <img>, which can't load web fonts, so the name and
+tagline are converted to outlines from Space Grotesk. Small mono text uses the
+reader's system monospace font.
 
 Usage (from this repo, with the portfolio repo checked out next to it):
     python3 scripts/build_svgs.py [path/to/Renan-Pontes.github.io]
@@ -17,13 +17,15 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
-from PIL import Image
 
 HERE = Path(__file__).resolve().parent.parent
 SITE = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / 'Renan-Pontes.github.io'
 OUT = HERE / 'assets'
 
-INK, PAPER, MUTE, VI, VI_HI, VI_INK, OK = '#0d0a12', '#ece6f5', '#8a7f9c', '#9b6bff', '#c7adff', '#1a0f33', '#b8f26b'
+THEMES = {
+    'dark':  dict(bg='#0d0a12', fg='#ece6f5', mute='#8a7f9c', vi='#9b6bff', vi_hi='#c7adff', line='#2a2433', ok='#b8f26b'),
+    'light': dict(bg='#f7f4fc', fg='#1a0f33', mute='#6e6384', vi='#7c4dff', vi_hi='#6a3df0', line='#ddd5ea', ok='#3f9a1c'),
+}
 MONO = "ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace"
 
 base = TTFont(SITE / 'assets/fonts/space-grotesk.woff2')
@@ -49,129 +51,67 @@ def text_path(text, size, x, y, weight=600, tracking=0.0):
     return d, cx - tracking * size
 
 
-def ascii_rows(img_path, cols):
-    ramp = " .'`:-~=+*cxo#%@"
-    rows = round(cols / 1.55)
-    im = Image.open(img_path).convert('L').resize((cols, rows), Image.LANCZOS)
-    px = list(im.tobytes())
-    lo, hi = min(px), max(px)
-    out = []
-    for r in range(rows):
-        line = []
-        for c in range(cols):
-            v = ((px[r * cols + c] - lo) / max(1, hi - lo)) ** 0.72
-            line.append((ramp[min(len(ramp) - 1, int(v * len(ramp)))] if v >= 0.16 else ' ', v))
-        out.append(line)
-    return out
-
-
 def esc(s):
     return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
 
-def ascii_svg(x0, y0, size, cols):
-    """ASCII portrait as <text> rows; each run of same-tone glyphs is one <tspan>."""
-    rows = ascii_rows(SITE / 'assets/img/renan.jpg', cols)
-    lh = size / len(rows)
-    fs = lh * 1.02
-    parts = []
-    for r, line in enumerate(rows):
-        spans, cur, buf = [], None, ''
-        for ch, v in line:
-            tone = 'hi' if v > 0.72 else 'mid' if v > 0.45 else 'lo'
-            if tone != cur and buf:
-                spans.append((cur, buf)); buf = ''
-            cur = tone; buf += ch
-        spans.append((cur, buf))
-        ts = ''.join(f'<tspan class="{t}">{esc(b)}</tspan>' for t, b in spans)
-        parts.append(f'<text x="{x0}" y="{y0 + (r + 1) * lh:.2f}" textLength="{size}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">{ts}</text>')
-    return f'<g font-family="{MONO}" font-size="{fs:.2f}">' + ''.join(parts) + '</g>'
+ROLES = ['pentest e ethical hacking', 'forense digital e resposta a incidente', 'OSINT e threat intel',
+         'software seguro', 'treinamento e CTF']
+CARD = [('base', 'são paulo'), ('agora', 'CEO · Request.Coffee'), ('estudo', 'Cruzeiro do Sul'), ('status', 'aceitando projetos')]
 
 
-def header():
-    W, H = 1200, 504
-    renan, _ = text_path('Renan', 150, 52, 215, 600, -0.065)
-    pontes, _ = text_path('Pontes', 150, 52, 345, 600, -0.065)
-    tag1, _ = text_path('Comecei na perícia digital, hoje toco', 22, 58, 398, 400, -0.01)
-    tag2, _ = text_path('uma empresa de segurança.', 22, 58, 426, 400, -0.01)
-    roles = ['ethical hacker virou CEO', 'forense digital e resposta a incidente',
-             'OSINT e threat intel', 'software seguro', 'CTF e treinamento']
-    n, dur = len(roles), 3.2
-    role_txt = ''.join(
-        f'<text class="role" style="animation-delay:{i * dur:.1f}s" x="58" y="462">→ {esc(r)}</text>' for i, r in enumerate(roles))
-    ax, ay, asz = 712, 40, 420
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Renan Pontes, CEO da Request.Coffee">
+def header(theme):
+    c = THEMES[theme]
+    W, H = 1200, 300
+    x0 = 56
+    renan, adv = text_path('Renan', 104, x0, 166, 600, -0.06)
+    pontes, _ = text_path('Pontes', 104, x0 + adv + 26, 166, 600, -0.06)
+    tag, _ = text_path('Comecei na perícia digital, hoje toco uma empresa de segurança.', 21, x0 + 2, 214, 400, -0.005)
+    n, dur = len(ROLES), 2.8
+    roles = ''.join(f'<text class="role" style="animation-delay:{i * dur:.1f}s" x="{x0 + 2}" y="256">→ {esc(r)}</text>'
+                    for i, r in enumerate(ROLES))
+    cx, cy, cw = 846, 64, 300
+    rows = []
+    for i, (k, v) in enumerate(CARD):
+        y = cy + 44 + i * 40
+        dot = f'<tspan class="live" fill="{c["ok"]}">● </tspan>' if k == 'status' else ''
+        rows.append(f'<text class="mono sm" x="{cx + 20}" y="{y}" fill="{c["mute"]}">{k}</text>'
+                    f'<text class="mono sm" x="{cx + 86}" y="{y}" fill="{c["fg"]}">{dot}{esc(v)}</text>')
+        if i < len(CARD) - 1:
+            rows.append(f'<path d="M{cx + 20} {y + 16}H{cx + cw - 20}" stroke="{c["line"]}"/>')
+    ch = 44 + (len(CARD) - 1) * 40 + 30
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Renan Pontes. Comecei na perícia digital, hoje toco uma empresa de segurança.">
 <style>
-  .lo{{fill:{VI};opacity:.42}} .mid{{fill:{VI};opacity:.85}} .hi{{fill:{PAPER}}}
-  .mono{{font-family:{MONO};font-size:15px}}
+  .mono{{font-family:{MONO};font-size:16px}}
+  .sm{{font-size:14.5px}}
   .caret{{animation:blink 1s steps(1) infinite}}
   @keyframes blink{{50%{{opacity:0}}}}
-  .role{{font-family:{MONO};font-size:15px;fill:{VI_HI};opacity:0;animation:role {n * dur:.1f}s infinite}}
-  @keyframes role{{0%{{opacity:0;transform:translateY(6px)}}2%,{100 / n - 2:.1f}%{{opacity:1;transform:none}}{100 / n:.1f}%,100%{{opacity:0}}}}
-  .scan{{animation:scan 5s linear infinite}}
-  @keyframes scan{{from{{transform:translateY(-60px)}}to{{transform:translateY({asz + 20}px)}}}}
-  .glitch{{animation:glitch 4.2s steps(1) infinite}}
-  @keyframes glitch{{0%,86%,100%{{opacity:0}}88%{{opacity:1;transform:translateX(6px)}}90%{{opacity:1;transform:translateX(-4px)}}92%{{opacity:0}}}}
-  .outline{{fill:none;stroke:{VI};stroke-width:1.6;stroke-dasharray:3200;stroke-dashoffset:3200;animation:draw 2.4s .3s cubic-bezier(.2,.9,.25,1) forwards}}
-  .outline-fill{{fill:{VI};opacity:0;animation:fill 6s 2.6s ease-in-out infinite}}
+  .role{{font-family:{MONO};font-size:16px;fill:{c["vi_hi"]};opacity:0;animation:role {n * dur:.1f}s infinite}}
+  @keyframes role{{0%{{opacity:0}}3%,{100 / n - 3:.1f}%{{opacity:1}}{100 / n:.1f}%,100%{{opacity:0}}}}
+  .outline{{fill:none;stroke:{c["vi"]};stroke-width:1.6;stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 2.2s .2s cubic-bezier(.2,.9,.25,1) forwards}}
+  .fill{{fill:{c["vi"]};opacity:0;animation:fill 1s 2.2s ease forwards}}
   @keyframes draw{{to{{stroke-dashoffset:0}}}}
-  @keyframes fill{{0%,40%,100%{{opacity:0}}55%,80%{{opacity:1}}}}
+  @keyframes fill{{to{{opacity:1}}}}
   .live{{animation:live 2s infinite}}
-  @keyframes live{{0%{{opacity:1}}70%{{opacity:.25}}100%{{opacity:1}}}}
-  @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.outline{{stroke-dashoffset:0}}.role:first-of-type{{opacity:1}}}}
+  @keyframes live{{0%,100%{{opacity:1}}60%{{opacity:.3}}}}
+  @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.outline{{stroke-dashoffset:0}}.fill{{opacity:1}}.role:first-of-type{{opacity:1}}}}
 </style>
-<rect width="{W}" height="{H}" fill="{INK}"/>
-<text class="mono" x="58" y="64" fill="{PAPER}"><tspan fill="{VI}">renan@request:~$</tspan> whoami<tspan class="caret" fill="{VI}">_</tspan></text>
-<path d="{renan}" fill="{PAPER}"/>
-<path class="outline-fill" d="{pontes}"/>
+<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="{c["bg"]}" stroke="{c["line"]}"/>
+<text class="mono" x="{x0 + 2}" y="62" fill="{c["fg"]}"><tspan fill="{c["vi"]}">renan@request:~$</tspan> whoami<tspan class="caret" fill="{c["vi"]}">_</tspan></text>
+<path d="{renan}" fill="{c["fg"]}"/>
+<path class="fill" d="{pontes}"/>
 <path class="outline" d="{pontes}"/>
-<path d="{tag1}" fill="{PAPER}"/>
-<path d="{tag2}" fill="{PAPER}"/>
-{role_txt}
-<g>
-  <path d="M{ax - 10} {ay + 12}V{ay - 10}H{ax + 12}M{ax + asz + 10} {ay + asz - 12}V{ay + asz + 10}H{ax + asz - 12}" fill="none" stroke="{VI}" stroke-width="1.2"/>
-  {ascii_svg(ax, ay, asz, 62)}
-  <clipPath id="c"><rect x="{ax}" y="{ay}" width="{asz}" height="{asz}"/></clipPath>
-  <g clip-path="url(#c)"><rect class="scan" x="{ax}" y="{ay}" width="{asz}" height="26" fill="{VI_HI}" opacity=".14"/></g>
-  <text class="glitch mono" x="{ax + 40}" y="{ay + asz * .47:.0f}" fill="{VI_HI}" font-size="13">0x52 0x50 &lt;/&gt; #$% 01101 &amp;&amp; ?=/\\ 0xFF</text>
-</g>
-<text class="mono" x="{ax}" y="{ay + asz + 30}" font-size="12" fill="{MUTE}"><tspan class="live" fill="{OK}">●</tspan> são paulo, br · aberto a projetos</text>
-</svg>
-'''
-
-
-def marquee():
-    W, H = 1200, 84
-    words = ['Pentest e ethical hacking', 'Forense e resposta a incidente', 'OSINT e threat intel',
-             'Desenvolvimento seguro', 'Malware e nuvem', 'Treinamento e CTF', 'Request.Coffee']
-    paths, stars, x = [], [], 0.0
-    for w in words:
-        d, adv = text_path(w, 40, x, 56, 600, -0.04)
-        paths.append(d)
-        x += adv + 24
-        stars.append(f'M{x} 40h20M{x + 10} 30v20M{x + 3} 33l14 14M{x + 17} 33l-14 14')
-        x += 20 + 24
-    half = x
-    d = ' '.join(paths)
-    sd = ' '.join(stars)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(' · '.join(words))}">
-<style>
-  .t{{animation:slide 38s linear infinite}}
-  @keyframes slide{{to{{transform:translateX(-{half:.1f}px)}}}}
-  @media (prefers-reduced-motion:reduce){{.t{{animation:none}}}}
-</style>
-<rect width="{W}" height="{H}" fill="{VI}"/>
-<g class="t" fill="{VI_INK}" stroke="{VI_INK}" stroke-width="2.4" stroke-linecap="round">
-  <g id="m"><path stroke="none" d="{d}"/><path fill="none" d="{sd}"/></g>
-  <use href="#m" transform="translate({half:.1f} 0)"/>
-</g>
+<path d="{tag}" fill="{c["fg"]}"/>
+{roles}
+<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="6" fill="none" stroke="{c["line"]}"/>
+{''.join(rows)}
 </svg>
 '''
 
 
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
-    (OUT / 'header.svg').write_text(header(), encoding='utf-8')
-    (OUT / 'marquee.svg').write_text(marquee(), encoding='utf-8')
-    for f in ('header.svg', 'marquee.svg'):
-        print(f, (OUT / f).stat().st_size, 'bytes')
+    for t in THEMES:
+        f = OUT / f'header-{t}.svg'
+        f.write_text(header(t), encoding='utf-8')
+        print(f.name, f.stat().st_size, 'bytes')
