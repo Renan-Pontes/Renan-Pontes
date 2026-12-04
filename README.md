@@ -24,7 +24,7 @@
 <p align="center"><img src="assets/sections/sobre.svg" width="100%" alt="Sobre mim · About me" /></p>
 
 <p align="center">
-  <img src="assets/terminal.svg" width="100%" alt="renan@request:~$ whoami. Renan Pontes, CEO e co-fundador da Request.Coffee. Base São Paulo. Caminho: perícia, engenharia, inteligência, Request. Foco: pentest, DFIR, OSINT, software seguro. Estudando Eng. de Software e Ciência da Computação na Cruzeiro do Sul. Status: aceitando projetos." />
+  <img src="assets/terminal.svg" width="100%" alt="renan@request:~$ whoami. Renan Pontes, CEO e co-fundador da Request.Coffee. Base São Paulo. Caminho: perícia, engenharia, inteligência, Request. Foco: pentest, DFIR, OSINT, software seguro. Estudando Ciência da Computação na Cruzeiro do Sul. Status: aceitando projetos." />
 </p>
 
 **🇧🇷** Passei os primeiros anos do lado de quem chega **depois** do ataque: servidor criptografado por ransomware, dado vazado, cliente querendo saber o que aconteceu e se dá pra provar. Foi isso que me levou pro código. Na Ventura, além da perícia, comecei a escrever as ferramentas de detecção (Python, regex, alerta em cima de log do CloudTrail), e depois passei um tempo na LIT com investigação e inteligência. Em 2025 abri a **[Request.Coffee](https://request.coffee)** com meu sócio.

@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
 """Generate the profile README SVGs in the portfolio's N theme.
 
-Like the site, the README goes from morning to night as you scroll down:
-
   assets/header.svg            morning sky over the viaduct and the little train, name,
                                wind ribbons, petals, N's Void Cube and ringed-planet pendant
-  assets/sections/<name>.svg   banners b1..b8: morning, afternoon, golden hour, sunset, night
+  assets/sections/<name>.svg   still banners, one scene of N's world per section (his cloud
+                               room, the rails, the workbench with the Void Cube, a chalkboard of
+                               formulas, the forest he grew up in...)
   assets/terminal.svg          typed terminal in N's black
-  assets/footer.svg            night closing banner
+  assets/footer.svg            the castle at night
 
-The paintings in assets/paint/ are crops of the site's three paintings (same scene,
-same framing: assets/img/sky/{day,dusk,night}.webp), generated with ChatGPT image
-generation (through Codex), with no characters in them. Afternoon and golden hour
-are blends of the morning and sunset paintings (they line up pixel for pixel). GitHub shows README SVGs as <img>,
+The paintings in assets/paint/ were generated with ChatGPT image generation (through
+Codex), with no characters in them; header.jpg is a crop of the site's morning sky. GitHub shows README SVGs as <img>,
 so they are embedded as data URIs and titles are outlined from Space Grotesk.
 
 Usage, with the portfolio repo next to this one:
@@ -134,15 +132,6 @@ def cube_mark(cx, cy, r, bob=6):
     return f'<g transform="translate({cx} {cy})"><g>{anim}{out}</g></g>'
 
 
-def planet_mark(cx, cy, r):
-    """The ringed-planet pendant, flat."""
-    return (f'<g transform="translate({cx} {cy})"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="9s" repeatCount="indefinite"/>'
-            f'<radialGradient id="pl{cx}" cx=".35" cy=".3"><stop offset="0" stop-color="#eeeaff"/><stop offset=".45" stop-color="#9aa6f2"/><stop offset="1" stop-color="#6b5fd0"/></radialGradient>'
-            f'<circle r="{r * .2:.1f}" cy="{-r * 1.08:.1f}" fill="none" stroke="{GOLD}" stroke-width="2"/>'
-            f'<path d="M{-r * 1.35:.1f} 0 A{r * 1.35:.1f} {r * .38:.1f} -12 0 1 {r * 1.35:.1f} 0" fill="none" stroke="{GOLD}" stroke-width="{r * .1:.1f}" transform="rotate(-12)"/>'
-            f'<circle r="{r * .82:.1f}" fill="url(#pl{cx})"/>'
-            f'<path d="M{-r * 1.35:.1f} 0 A{r * 1.35:.1f} {r * .38:.1f} -12 0 0 {r * 1.35:.1f} 0" fill="none" stroke="{GOLD_HI}" stroke-width="{r * .1:.1f}" transform="rotate(-12)"/></g></g>')
-
 
 # ───────────────────────── header ─────────────────────────
 
@@ -190,30 +179,24 @@ def header():
 
 # ───────────────────────── section banners ─────────────────────────
 
-def banner(title, label, strip, seed):
-    W, H = 1200, 140
-    d = centered(title, 50, W / 2, 96)
-    dusk = strip in ('b7', 'b8')            # sunset and night: light text
-    night = strip == 'b8'
-    veil = (f'<radialGradient id="v" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="{PEARL}" stop-opacity="{.82 if not dusk else .2 if night else .55}"/>'
-            f'<stop offset=".6" stop-color="{PEARL}" stop-opacity="{.45 if not dusk else .05 if night else .2}"/><stop offset="1" stop-color="{PEARL}" stop-opacity="0"/></radialGradient>')
-    fill = INK if not dusk else '#ffffff'
-    shadow = '' if not dusk else f'<filter id="s" x="-10%" y="-40%" width="120%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="{"#0b1430" if night else "#8a3a20"}" flood-opacity=".5"/></filter>'
-    lab = MUTE if not dusk else '#fff6ea'
+def banner(title, label, scene, dark):
+    """A still banner: one painting per section, the title on a soft veil."""
+    W, H = 1200, 200
+    d = centered(title, 54, W / 2, 128)
+    tone = '#0b1430' if dark else PEARL
+    veil = (f'<radialGradient id="v" cx=".5" cy=".56" r=".5"><stop offset="0" stop-color="{tone}" stop-opacity="{.5 if dark else .8}"/>'
+            f'<stop offset=".55" stop-color="{tone}" stop-opacity="{.22 if dark else .42}"/><stop offset="1" stop-color="{tone}" stop-opacity="0"/></radialGradient>')
+    shadow = (f'<filter id="s" x="-10%" y="-40%" width="120%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="7" flood-color="#0b1430" flood-opacity=".6"/></filter>' if dark else '')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc(title)}">
-<defs>{RIB_GRAD}{veil}{shadow}
+<defs>{veil}{shadow}
   <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="{GOLD}" stop-opacity="0"/><stop offset=".5" stop-color="{GOLD_HI}"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></linearGradient>
   <clipPath id="f"><rect width="{W}" height="{H}" rx="16"/></clipPath></defs>
 <g clip-path="url(#f)">
-  <image href="{data_uri(strip + '.jpg')}" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice">
-    <animateTransform attributeName="transform" type="translate" values="0 0;-14 0;0 0" dur="24s" repeatCount="indefinite"/></image>
+  <image href="{data_uri(scene + '.jpg')}" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice"/>
   <rect width="{W}" height="{H}" fill="url(#v)"/>
-  {ribbons(W, H, seed, 2, (2, 4))}
-  {petals(W, H, seed + 5, 8)}
-  {cube_mark(70, 70, 30)}{planet_mark(1130, 72, 26)}
-  <text x="600" y="42" text-anchor="middle" font-family="{MONO}" font-size="15" fill="{lab}">{esc(label)}</text>
-  <path d="{d}" fill="{fill}"{' filter="url(#s)"' if dusk else ''}/>
-  <rect x="540" y="114" width="120" height="3" rx="1.5" fill="url(#g)"/>
+  <text x="600" y="62" text-anchor="middle" font-family="{MONO}" font-size="16" fill="{'#e9eef8' if dark else INK2}">{esc(label)}</text>
+  <path d="{d}" fill="{'#ffffff' if dark else INK}"{' filter="url(#s)"' if dark else ''}/>
+  <rect x="535" y="150" width="130" height="3" rx="1.5" fill="url(#g)"/>
   <rect x="0" y="0" width="{W}" height="{H}" rx="16" fill="none" stroke="{GOLD}" stroke-opacity=".45"/>
 </g>
 </svg>
@@ -229,7 +212,7 @@ TERM_LINES = [
     ('kv', 'base', 'São Paulo, Brasil'),
     ('kv', 'caminho', 'perícia → engenharia → inteligência → Request'),
     ('kv', 'foco', '[pentest, DFIR, OSINT, software seguro]'),
-    ('kv', 'estudando', '[Eng. de Software, Ciência da Computação] @ Cruzeiro do Sul'),
+    ('kv', 'estudando', 'Ciência da Computação @ Cruzeiro do Sul'),
     ('kv', 'status', 'aceitando projetos ☕'),
     ('cmd', 'n'),
     ('hot', 'verdade ou ideais? ...o mundo não é tão preto e branco quanto eu calculei.'),
@@ -280,10 +263,9 @@ def footer():
 <defs>{RIB_GRAD}<filter id="s" x="-10%" y="-40%" width="120%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0b1430" flood-opacity=".6"/></filter>
   <clipPath id="f"><rect width="{W}" height="{H}" rx="16"/></clipPath></defs>
 <g clip-path="url(#f)">
-  <image href="{data_uri('foot.jpg')}" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice"/>
-  {ribbons(W, H, 21, 2, (2, 4))}
-  {petals(W, H, 9, 10)}
-  {cube_mark(600, 44, 24)}
+  <image href="{data_uri('castle.jpg')}" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice"/>
+  <rect width="{W}" height="{H}" fill="#0b1430" fill-opacity=".25"/>
+  {cube_mark(600, 44, 24, 0)}
   <path d="{d}" fill="#ffffff" filter="url(#s)"/>
   <text x="600" y="146" text-anchor="middle" font-family="{MONO}" font-size="15" fill="#fff6ea">renan@request:~$ exit</text>
 </g>
@@ -291,22 +273,22 @@ def footer():
 '''
 
 
-SECTIONS = [
-    ('sobre', 'Sobre mim · About me', '~/whoami', 'b1'),               # morning
-    ('request-coffee', 'Request.Coffee', '~/request.coffee', 'b2'),
-    ('trajetoria', 'Trajetória', '~/git log --career', 'b3'),          # afternoon
-    ('projetos', 'Projetos', '~/projetos', 'b4'),
-    ('stack', 'Stack', '~/stack', 'b5'),
-    ('linkedin', 'No LinkedIn eu escrevo sobre', '~/posts', 'b6'),     # golden hour
-    ('github', 'Atividade no GitHub', '~/contribuições', 'b7'),        # sunset
-    ('offline', 'Fora do terminal', '~/offline', 'b8'),                # night
+SECTIONS = [   # one scene per section (name, title, label, painting, dark painting?)
+    ('sobre', 'Sobre mim · About me', '~/whoami', 'room', False),             # N's room: cloud wallpaper, toy train
+    ('request-coffee', 'Request.Coffee', '~/request.coffee', 'cafe', False),  # rooftop coffee at sunrise
+    ('trajetoria', 'Trajetória', '~/git log --career', 'rails', False),       # branching tracks
+    ('projetos', 'Projetos', '~/projetos', 'bench', True),                    # workbench with the Void Cube
+    ('stack', 'Stack', '~/stack', 'board', True),                             # chalkboard of formulas
+    ('linkedin', 'No LinkedIn eu escrevo sobre', '~/posts', 'pages', False),  # pages flying in the wind
+    ('github', 'Atividade no GitHub', '~/contribuições', 'city', True),       # city at sunset
+    ('offline', 'Fora do terminal', '~/offline', 'forest', True),             # the forest he grew up in, fireflies
 ]
 
 if __name__ == '__main__':
     (OUT / 'sections').mkdir(parents=True, exist_ok=True)
     files = {'header.svg': header(), 'terminal.svg': terminal(), 'footer.svg': footer()}
-    for i, (name, title, label, strip) in enumerate(SECTIONS):
-        files[f'sections/{name}.svg'] = banner(title, label, strip, 30 + i * 7)
+    for name, title, label, scene, dark in SECTIONS:
+        files[f'sections/{name}.svg'] = banner(title, label, scene, dark)
     for name, svg in files.items():
         (OUT / name).write_text(svg, encoding='utf-8')
         print(f'{name:32} {len(svg.encode()) // 1024:>5} KB')
