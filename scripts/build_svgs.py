@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Generate the profile README SVGs in the portfolio's N theme.
 
-  assets/header.svg            painted sky + ferris wheel, name, wind ribbons, petals,
-                               the puzzle cube and ringed-planet pendant floating
-  assets/sections/<name>.svg   banners cut from the sky / golden-hour paintings
-  assets/terminal.svg          typed terminal in N's black
-  assets/footer.svg            golden-hour closing banner
+Like the site, the README goes from morning to night as you scroll down:
 
-The paintings in assets/paint/ were generated with ChatGPT image generation
-(through Codex), with no characters in them. GitHub shows README SVGs as <img>,
+  assets/header.svg            morning sky over the viaduct and the little train, name,
+                               wind ribbons, petals, N's Void Cube and ringed-planet pendant
+  assets/sections/<name>.svg   banners b1..b8: morning, afternoon, golden hour, sunset, night
+  assets/terminal.svg          typed terminal in N's black
+  assets/footer.svg            night closing banner
+
+The paintings in assets/paint/ are crops of the site's three paintings (same scene,
+same framing: assets/img/sky/{day,dusk,night}.webp), generated with ChatGPT image
+generation (through Codex), with no characters in them. Afternoon and golden hour
+are blends of the morning and sunset paintings (they line up pixel for pixel). GitHub shows README SVGs as <img>,
 so they are embedded as data URIs and titles are outlined from Space Grotesk.
 
 Usage, with the portfolio repo next to this one:
@@ -107,16 +111,37 @@ RIB_GRAD = (f'<linearGradient id="rib" x1="0" x2="1"><stop offset="0" stop-color
             f'<stop offset="1" stop-color="{LIME}" stop-opacity="0"/></linearGradient>')
 
 
-def wheel_mark(cx, cy, r, dur=30):
-    spokes, cars = '', ''
-    for i in range(8):
-        a = i / 8 * math.tau
-        x, y = math.cos(a), math.sin(a)
-        spokes += f'<line x1="0" y1="0" x2="{x * r:.1f}" y2="{y * r:.1f}"/>'
-        cars += f'<rect x="{x * r - r * .12:.1f}" y="{y * r - r * .09:.1f}" width="{r * .24:.1f}" height="{r * .18:.1f}" rx="{r * .05:.1f}"/>'
-    return (f'<g transform="translate({cx} {cy})"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="{dur}s" repeatCount="indefinite"/>'
-            f'<circle r="{r}" fill="none" stroke="{GOLD}" stroke-width="2.2"/><g stroke="{GOLD}" stroke-width="1">{spokes}</g>'
-            f'<g fill="#fff" stroke="{INK}" stroke-width="1.2">{cars}</g><circle r="{r * .2:.1f}" fill="{LIME}" stroke="{INK}" stroke-width="1.2"/></g></g>')
+def cube_mark(cx, cy, r, bob=6):
+    """N's Void Cube in isometric view: yellow pieces, black hollow in the middle of each face."""
+    c30, s30 = math.cos(math.pi / 6) * r, 0.5 * r
+    top = (0.0, -r)
+    add = lambda a, b, k=1: (a[0] + b[0] * k, a[1] + b[1] * k)
+    rr, ll, dn, ur = (c30, s30), (-c30, s30), (0.0, r), (c30, -s30)
+    faces = [(top, rr, ll, '#ffd94f'), (add(top, ll), rr, dn, '#f2b81a'), ((0.0, 0.0), ur, dn, '#d6960b')]
+    poly = lambda pts: 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + 'Z'
+    out = ''
+    for O, u, v, fill in faces:
+        corner = lambda i, j: add(add(O, u, i / 3), v, j / 3)
+        out += f'<path fill="#15171a" d="{poly([corner(0, 0), corner(3, 0), corner(3, 3), corner(0, 3)])}"/>'
+        g, tiles = 0.09, ''
+        for i in range(3):
+            for j in range(3):
+                if i == 1 and j == 1:
+                    continue
+                tiles += poly([corner(i + g, j + g), corner(i + 1 - g, j + g), corner(i + 1 - g, j + 1 - g), corner(i + g, j + 1 - g)])
+        out += f'<path fill="{fill}" d="{tiles}"/>'
+    anim = (f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -{bob};0 0" dur="7s" repeatCount="indefinite"/>' if bob else '')
+    return f'<g transform="translate({cx} {cy})"><g>{anim}{out}</g></g>'
+
+
+def planet_mark(cx, cy, r):
+    """The ringed-planet pendant, flat."""
+    return (f'<g transform="translate({cx} {cy})"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="9s" repeatCount="indefinite"/>'
+            f'<radialGradient id="pl{cx}" cx=".35" cy=".3"><stop offset="0" stop-color="#eeeaff"/><stop offset=".45" stop-color="#9aa6f2"/><stop offset="1" stop-color="#6b5fd0"/></radialGradient>'
+            f'<circle r="{r * .2:.1f}" cy="{-r * 1.08:.1f}" fill="none" stroke="{GOLD}" stroke-width="2"/>'
+            f'<path d="M{-r * 1.35:.1f} 0 A{r * 1.35:.1f} {r * .38:.1f} -12 0 1 {r * 1.35:.1f} 0" fill="none" stroke="{GOLD}" stroke-width="{r * .1:.1f}" transform="rotate(-12)"/>'
+            f'<circle r="{r * .82:.1f}" fill="url(#pl{cx})"/>'
+            f'<path d="M{-r * 1.35:.1f} 0 A{r * 1.35:.1f} {r * .38:.1f} -12 0 0 {r * 1.35:.1f} 0" fill="none" stroke="{GOLD_HI}" stroke-width="{r * .1:.1f}" transform="rotate(-12)"/></g></g>')
 
 
 # ───────────────────────── header ─────────────────────────
@@ -147,7 +172,7 @@ def header():
     <animateTransform attributeName="transform" type="scale" values="1;1.035;1" dur="30s" repeatCount="indefinite"/></image>
   <rect width="{W}" height="{H}" fill="url(#veil)"/>
   {ribbons(W, H, 3, 3)}
-  <image href="{data_uri('cube.png')}" x="812" y="36" width="66" height="75"><animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="7s" repeatCount="indefinite"/></image>
+  {cube_mark(905, 92, 46, 10)}
   <image href="{data_uri('planet.png')}" x="760" y="290" width="62" height="66"><animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="9s" repeatCount="indefinite"/></image>
   {petals(W, H, 11, 16)}
   <rect x="62" y="44" width="350" height="32" rx="16" fill="#ffffff" fill-opacity=".85" stroke="{GOLD}" stroke-opacity=".6"/>
@@ -168,11 +193,12 @@ def header():
 def banner(title, label, strip, seed):
     W, H = 1200, 140
     d = centered(title, 50, W / 2, 96)
-    dusk = strip.startswith('dusk')
-    veil = (f'<radialGradient id="v" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="{PEARL}" stop-opacity="{.82 if not dusk else .55}"/>'
-            f'<stop offset=".6" stop-color="{PEARL}" stop-opacity="{.45 if not dusk else .2}"/><stop offset="1" stop-color="{PEARL}" stop-opacity="0"/></radialGradient>')
+    dusk = strip in ('b7', 'b8')            # sunset and night: light text
+    night = strip == 'b8'
+    veil = (f'<radialGradient id="v" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="{PEARL}" stop-opacity="{.82 if not dusk else .2 if night else .55}"/>'
+            f'<stop offset=".6" stop-color="{PEARL}" stop-opacity="{.45 if not dusk else .05 if night else .2}"/><stop offset="1" stop-color="{PEARL}" stop-opacity="0"/></radialGradient>')
     fill = INK if not dusk else '#ffffff'
-    shadow = '' if not dusk else '<filter id="s" x="-10%" y="-40%" width="120%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#8a3a20" flood-opacity=".45"/></filter>'
+    shadow = '' if not dusk else f'<filter id="s" x="-10%" y="-40%" width="120%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="{"#0b1430" if night else "#8a3a20"}" flood-opacity=".5"/></filter>'
     lab = MUTE if not dusk else '#fff6ea'
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc(title)}">
 <defs>{RIB_GRAD}{veil}{shadow}
@@ -184,7 +210,7 @@ def banner(title, label, strip, seed):
   <rect width="{W}" height="{H}" fill="url(#v)"/>
   {ribbons(W, H, seed, 2, (2, 4))}
   {petals(W, H, seed + 5, 8)}
-  {wheel_mark(70, 70, 34)}{wheel_mark(1130, 70, 34, 36)}
+  {cube_mark(70, 70, 30)}{planet_mark(1130, 72, 26)}
   <text x="600" y="42" text-anchor="middle" font-family="{MONO}" font-size="15" fill="{lab}">{esc(label)}</text>
   <path d="{d}" fill="{fill}"{' filter="url(#s)"' if dusk else ''}/>
   <rect x="540" y="114" width="120" height="3" rx="1.5" fill="url(#g)"/>
@@ -206,7 +232,7 @@ TERM_LINES = [
     ('kv', 'estudando', '[Eng. de Software, Ciência da Computação] @ Cruzeiro do Sul'),
     ('kv', 'status', 'aceitando projetos ☕'),
     ('cmd', 'n'),
-    ('hot', 'verdade ou ideais? ...a roda-gigante sempre volta pro começo.'),
+    ('hot', 'verdade ou ideais? ...o mundo não é tão preto e branco quanto eu calculei.'),
 ]
 
 
@@ -251,13 +277,13 @@ def footer():
     W, H = 1200, 170
     d = centered('Valeu pela visita! · Thanks for stopping by!', 34, W / 2, 112)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Valeu pela visita! Thanks for stopping by!">
-<defs>{RIB_GRAD}<filter id="s" x="-10%" y="-40%" width="120%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#8a3a20" flood-opacity=".5"/></filter>
+<defs>{RIB_GRAD}<filter id="s" x="-10%" y="-40%" width="120%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0b1430" flood-opacity=".6"/></filter>
   <clipPath id="f"><rect width="{W}" height="{H}" rx="16"/></clipPath></defs>
 <g clip-path="url(#f)">
   <image href="{data_uri('foot.jpg')}" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice"/>
   {ribbons(W, H, 21, 2, (2, 4))}
   {petals(W, H, 9, 10)}
-  {wheel_mark(600, 46, 26, 24)}
+  {cube_mark(600, 44, 24)}
   <path d="{d}" fill="#ffffff" filter="url(#s)"/>
   <text x="600" y="146" text-anchor="middle" font-family="{MONO}" font-size="15" fill="#fff6ea">renan@request:~$ exit</text>
 </g>
@@ -266,14 +292,14 @@ def footer():
 
 
 SECTIONS = [
-    ('sobre', 'Sobre mim · About me', '~/whoami', 'sky1'),
-    ('request-coffee', 'Request.Coffee', '~/request.coffee', 'sky2'),
-    ('trajetoria', 'Trajetória', '~/git log --career', 'sky4'),
-    ('projetos', 'Projetos', '~/projetos', 'sky3'),
-    ('stack', 'Stack', '~/stack', 'sky1'),
-    ('linkedin', 'No LinkedIn eu escrevo sobre', '~/posts', 'sky2'),
-    ('github', 'Atividade no GitHub', '~/contribuições', 'dusk1'),
-    ('offline', 'Fora do terminal', '~/offline', 'dusk2'),
+    ('sobre', 'Sobre mim · About me', '~/whoami', 'b1'),               # morning
+    ('request-coffee', 'Request.Coffee', '~/request.coffee', 'b2'),
+    ('trajetoria', 'Trajetória', '~/git log --career', 'b3'),          # afternoon
+    ('projetos', 'Projetos', '~/projetos', 'b4'),
+    ('stack', 'Stack', '~/stack', 'b5'),
+    ('linkedin', 'No LinkedIn eu escrevo sobre', '~/posts', 'b6'),     # golden hour
+    ('github', 'Atividade no GitHub', '~/contribuições', 'b7'),        # sunset
+    ('offline', 'Fora do terminal', '~/offline', 'b8'),                # night
 ]
 
 if __name__ == '__main__':

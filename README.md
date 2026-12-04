@@ -57,7 +57,7 @@
 
 | Projeto | O que é | Stack |
 | :-- | :-- | :-- |
-| 🎡 [**Portfólio**](https://renan-pontes.github.io) | Meu site, com o céu, a roda-gigante e o vento do N | HTML · CSS · JS |
+| 🧊 [**Portfólio**](https://renan-pontes.github.io) | Meu site: o céu vai da manhã à noite enquanto você rola, com o Void Cube do N em 3D | HTML · CSS · JS · Three.js |
 | 🐉 [**Forja de Heróis**](https://github.com/Renan-Pontes/RPG-D-D-5e-fichas-Easy) · [demo](https://rpg-d-d-5e-fichas-easy.vercel.app) | Fichas de D&D 5e com campanhas, painel do mestre e telão | React · Three.js · Django |
 | 🎮 [**Sábado Games**](https://github.com/Renan-Pontes/SabadoGamesForUS) · [jogar](https://sabadogames.app) | Jogo de festa: a TV é o tabuleiro, o celular é o controle | React · TypeScript · Django · PostgreSQL |
 | 🎨 [**SpriteSheet Creator**](https://github.com/Renan-Pontes/SpriteSheetCreator_WithAI) | Spritesheet de personagem gerado com IA rodando local | Python · PyTorch · Diffusers |
