@@ -61,12 +61,15 @@
 | 🐉 [**Forja de Heróis**](https://github.com/Renan-Pontes/RPG-D-D-5e-fichas-Easy) · [demo](https://rpg-d-d-5e-fichas-easy.vercel.app) | Fichas de D&D 5e com campanhas, painel do mestre e telão | React · Three.js · Django |
 | 🎮 [**Sábado Games**](https://github.com/Renan-Pontes/SabadoGamesForUS) · [jogar](https://sabadogames.app) | Jogo de festa: a TV é o tabuleiro, o celular é o controle | React · TypeScript · Django · PostgreSQL |
 | 🎨 [**SpriteSheet Creator**](https://github.com/Renan-Pontes/SpriteSheetCreator_WithAI) | Spritesheet de personagem gerado com IA rodando local | Python · PyTorch · Diffusers |
+| ⚔️ [**Isekai Mahou**](https://github.com/Renan-Pontes/Minecraft_Mod) | Mod de RPG de magia pro Minecraft: magia de glifos, câmaras de provação e chefes | Java · NeoForge · GeckoLib |
 | 🃏 [**MTG Deck Builder**](https://github.com/Renan-Pontes/MTG-DeckBuilder) | Deck builder de Magic com detecção de combo e curva de mana | Node.js · Express · Scryfall API |
 | 🎲 [**FATE Forge**](https://github.com/Renan-Pontes/RPG-FATE-FICHAEREGISTRO) | Mesa do mestre pra FATE Acelerado com atributos ocultos | React · Django |
 | 💊 [**CRUZ**](https://github.com/Renan-Pontes/CRUZ) | Plataforma de farmácia do hackathon da Cruzeiro do Sul | React · TypeScript · Django |
 | ⛪ [**SITE-IASD**](https://github.com/Renan-Pontes/SITE-IASD) | Gestão de programação de igreja, open source | React · Tailwind · Django |
 
-> 🔒 O grosso do trabalho de segurança é privado (plataforma de OSINT, motor de grafos pra investigação, detecção de fraude interna, a arena de CTF da Request). Cada um tem um resumo sem dado de cliente no [portfólio](https://renan-pontes.github.io/#projects).
+> 🛠️ Em andamento, privados: **John Doe** (jogo de investigação na Unreal Engine 5), **Obituário** (jogo de dedução de festa, TV + celular) e servidores MCP próprios pra IA mexer nas ferramentas que eu uso: **BloxMCP** (Roblox Studio), **MangaMCP** e **PaperMCP**.
+
+> 🔒 O grosso do trabalho de segurança e de cliente é privado (plataforma de OSINT, agente de DLP, motor de grafos pra investigação, detecção de fraude interna, segurança pessoal e monitoramento familiar, a arena de CTF da Request). Cada um tem um resumo sem dado de cliente no [portfólio](https://renan-pontes.github.io/#projects).
 
 <p align="center"><img src="assets/sections/stack.svg" width="100%" alt="Stack" /></p>
 
