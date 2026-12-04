@@ -1,5 +1,5 @@
 <a href="https://renan-pontes.github.io">
-  <img src="assets/header.svg" width="100%" alt="Renan Pontes. Comecei na perícia digital, hoje toco uma empresa de segurança." />
+  <img src="assets/header.svg" width="100%" alt="Renan Pontes. Comecei na perícia digital, hoje toco duas empresas: Request.Coffee e Request Solutions." />
 </a>
 
 <p align="center">
@@ -24,31 +24,34 @@
 <p align="center"><img src="assets/sections/sobre.svg" width="100%" alt="Sobre mim · About me" /></p>
 
 <p align="center">
-  <img src="assets/terminal.svg" width="100%" alt="renan@request:~$ whoami. Renan Pontes, CEO e co-fundador da Request.Coffee. Base São Paulo. Caminho: perícia, engenharia, inteligência, Request. Foco: pentest, DFIR, OSINT, software seguro. Estudando Ciência da Computação na Cruzeiro do Sul. Status: aceitando projetos." />
+  <img src="assets/terminal.svg" width="100%" alt="renan@request:~$ whoami. Renan Pontes, CEO e co-fundador da Request.Coffee e da Request Solutions. Base São Paulo. Caminho: perícia, engenharia, inteligência, Request. Foco: pentest, DFIR, OSINT, software seguro. Estudando Ciência da Computação na Cruzeiro do Sul. Status: aceitando projetos." />
 </p>
 
-**🇧🇷** Passei os primeiros anos do lado de quem chega **depois** do ataque: servidor criptografado por ransomware, dado vazado, cliente querendo saber o que aconteceu e se dá pra provar. Foi isso que me levou pro código. Na Ventura, além da perícia, comecei a escrever as ferramentas de detecção (Python, regex, alerta em cima de log do CloudTrail), e depois passei um tempo na LIT com investigação e inteligência. Em 2025 abri a **[Request.Coffee](https://request.coffee)** com meu sócio.
+**🇧🇷** Passei os primeiros anos do lado de quem chega **depois** do ataque: servidor criptografado por ransomware, dado vazado, cliente querendo saber o que aconteceu e se dá pra provar. Foi isso que me levou pro código. Na Ventura, além da perícia, comecei a escrever as ferramentas de detecção (Python, regex, alerta em cima de log do CloudTrail), e depois passei um tempo na LIT com investigação e inteligência. Em 2025 abri a Request com meu sócio, e hoje ela são duas: a **[Request.Coffee](https://request.coffee)**, de CTF, treinamento e eventos, e a **Request Solutions**, que faz software sob medida pra cliente.
 
-**🇺🇸** I spent my first years on the side that shows up **after** the attack: ransomware-encrypted servers, leaked data, a client wanting to know what happened and whether it can be proven. That pulled me into code: at Ventura I started writing the detection tooling alongside the forensics, then did investigations and intelligence at LIT. In 2025 I co-founded **[Request.Coffee](https://request.coffee)**.
+**🇺🇸** I spent my first years on the side that shows up **after** the attack: ransomware-encrypted servers, leaked data, a client wanting to know what happened and whether it can be proven. That pulled me into code: at Ventura I started writing the detection tooling alongside the forensics, then did investigations and intelligence at LIT. In 2025 I co-founded Request, which is now two companies: **[Request.Coffee](https://request.coffee)**, for CTFs, training and events, and **Request Solutions**, which builds custom software for clients.
 
 <p align="center"><img src="assets/sections/request-coffee.svg" width="100%" alt="Request.Coffee" /></p>
 
 **Segurança digital sem atalhos.** Top 5 em cibersegurança no Brasil pela The Manifest.
 
-| 🧪 Request Labs | 🛡️ Consultoria | 🎤 Comunidade |
+| 🧪 Request Labs | 🛡️ Treinamentos | 🎤 Comunidade |
 | :-- | :-- | :-- |
-| Laboratório de CTF com cenário real pra treinar ataque e defesa. A plataforma é nossa, com patente depositada. | Pentest, SOC e DevSecOps pra empresas do Brasil todo. | Imersões e encontros com SENAI, C-Levels e Mulheres em Tech. |
+| Laboratório de CTF com cenário real pra treinar ataque e defesa. A plataforma é nossa, com patente depositada. | Ethical Hacking, Pentest e Defensive Coding, com prática no laboratório. | Imersões e encontros com SENAI, C-Levels e Mulheres em Tech. |
 
 <p align="center">
   <a href="https://request.coffee"><img src="https://img.shields.io/badge/request.coffee-3F9A3A?style=flat-square&logo=buymeacoffee&logoColor=white" alt="request.coffee" /></a>
   <a href="https://github.com/request-coffee"><img src="https://img.shields.io/badge/github.com%2Frequest--coffee-16232B?style=flat-square&logo=github&logoColor=white" alt="github.com/request-coffee" /></a>
 </p>
 
+**Request Solutions** · a outra metade da Request, com o Marcelo: software sob medida pra empresa (operação, RH, campo e dados), com segurança desde o desenho. Cliente e dado ficam em sigilo; os sistemas aparecem sem nome no [portfólio](https://renan-pontes.github.io/#projects). Site em breve.
+
 <p align="center"><img src="assets/sections/trajetoria.svg" width="100%" alt="Trajetória" /></p>
 
 | Quando | Função | Onde | O que eu fazia |
 | :-- | :-- | :-- | :-- |
-| 2025 → hoje | **CEO e co-fundador** | Request.Coffee | Treinamentos de Ethical Hacking, Pentest e Defensive Coding, o Request Labs e software pra cliente. |
+| 2025 → hoje | **CEO e co-fundador** | Request.Coffee | O Request Labs (CTF com patente depositada), os treinamentos de Ethical Hacking, Pentest e Defensive Coding e os eventos com o SENAI. |
+| 2025 → hoje | **CEO e co-fundador** | Request Solutions | Desenho e escrevo os sistemas dos clientes, do banco ao app. |
 | 2024 | **Investigative Analyst** | LIT Inteligência e Tecnologia | Investigação e inteligência digital; automatizei parte do fluxo pra achar ameaça mais rápido. |
 | 2022 – 2024 | **Software Engineer** | Ventura ERM | Detecção de tráfego malicioso em Python/regex e alerta em tempo real com AWS CloudTrail. |
 | 2021 – 2024 | **Digital Forensics Analyst** | Ventura ERM | Recuperação de ransomware e de dados exfiltrados que viraram prova em processo (IPED, AXIOM). |
@@ -69,7 +72,7 @@
 
 > 🛠️ Em andamento, privados: **John Doe** (jogo de investigação na Unreal Engine 5), **Obituário** (jogo de dedução de festa, TV + celular) e servidores MCP próprios pra IA mexer nas ferramentas que eu uso: **BloxMCP** (Roblox Studio), **MangaMCP** e **PaperMCP**.
 
-> 🔒 O grosso do trabalho de segurança e de cliente é privado (plataforma de OSINT, agente de DLP, motor de grafos pra investigação, detecção de fraude interna, segurança pessoal e monitoramento familiar, a arena de CTF da Request). Cada um tem um resumo sem dado de cliente no [portfólio](https://renan-pontes.github.io/#projects).
+> 🔒 O grosso do trabalho de cliente (Request Solutions) e de segurança é privado (plataforma de OSINT, agente de DLP, motor de grafos pra investigação, detecção de fraude interna, segurança pessoal e monitoramento familiar, a arena de CTF da Request). Cada um tem um resumo sem dado de cliente no [portfólio](https://renan-pontes.github.io/#projects).
 
 <p align="center"><img src="assets/sections/stack.svg" width="100%" alt="Stack" /></p>
 

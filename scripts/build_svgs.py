@@ -141,7 +141,7 @@ def header():
     _, adv = text_path('Renan', 112, 0, 0)
     pontes = text_path('Pontes', 112, 60 + adv + 28, 196)[0]
     tag1 = text_path('Comecei na perícia digital, hoje toco', 25, 62, 252, 400, -.005)[0]
-    tag2 = text_path('uma empresa de segurança.', 25, 62, 284, 400, -.005)[0]
+    tag2 = text_path('duas empresas, a Coffee e a Solutions.', 25, 62, 284, 400, -.005)[0]
     roles = ['pentest e ethical hacking', 'forense digital e resposta a incidente', 'OSINT e threat intel',
              'software seguro', 'treinamento e CTF na Request.Coffee']
     n, dur = len(roles), 2.8
@@ -149,7 +149,7 @@ def header():
         f'<text x="62" y="330" font-family="{MONO}" font-size="16" fill="{GREEN_D}" opacity="0">&gt; {esc(r)}'
         f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;{1 / n - .04:.3f};{1 / n:.3f};1" dur="{n * dur:.1f}s" begin="{i * dur:.1f}s" repeatCount="indefinite"/></text>'
         for i, r in enumerate(roles))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Renan Pontes. Comecei na perícia digital, hoje toco uma empresa de segurança.">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Renan Pontes. Comecei na perícia digital, hoje toco duas empresas: Request.Coffee e Request Solutions.">
 <defs>{RIB_GRAD}
   <linearGradient id="veil" x1="0" x2="1"><stop offset="0" stop-color="{PEARL}" stop-opacity=".94"/><stop offset=".38" stop-color="{PEARL}" stop-opacity=".72"/><stop offset=".62" stop-color="{PEARL}" stop-opacity="0"/></linearGradient>
   <linearGradient id="pt" x1="0" x2="1"><stop offset="0" stop-color="#5fb83f"/><stop offset=".5" stop-color="{GREEN}"/><stop offset="1" stop-color="{GREEN_D}"/></linearGradient>
@@ -164,9 +164,9 @@ def header():
   {cube_mark(905, 92, 46, 10)}
   <image href="{data_uri('planet.png')}" x="760" y="290" width="62" height="66"><animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="9s" repeatCount="indefinite"/></image>
   {petals(W, H, 11, 16)}
-  <rect x="62" y="44" width="350" height="32" rx="16" fill="#ffffff" fill-opacity=".85" stroke="{GOLD}" stroke-opacity=".6"/>
+  <rect x="62" y="44" width="444" height="32" rx="16" fill="#ffffff" fill-opacity=".85" stroke="{GOLD}" stroke-opacity=".6"/>
   <circle cx="82" cy="60" r="4.5" fill="{GREEN}"><animate attributeName="opacity" values="1;.35;1" dur="2s" repeatCount="indefinite"/></circle>
-  <text x="96" y="65" font-family="{MONO}" font-size="13" letter-spacing="1.5" fill="{INK2}">CEO E CO-FUNDADOR · REQUEST.COFFEE</text>
+  <text x="96" y="65" font-family="{MONO}" font-size="13" letter-spacing="1.5" fill="{INK2}">CEO E CO-FUNDADOR · REQUEST.COFFEE + SOLUTIONS</text>
   <path d="{renan}" fill="{INK}"/>
   <path d="{pontes}" fill="url(#pt)"/>
   <path d="{tag1}" fill="{INK2}"/><path d="{tag2}" fill="{INK2}"/>
@@ -207,7 +207,7 @@ def banner(title, label, scene, dark):
 
 TERM_LINES = [
     ('cmd', 'whoami'),
-    ('out', 'Renan Pontes · CEO e co-fundador @ Request.Coffee'),
+    ('out', 'Renan Pontes · CEO e co-fundador @ Request.Coffee e Request Solutions'),
     ('cmd', 'cat perfil.yaml'),
     ('kv', 'base', 'São Paulo, Brasil'),
     ('kv', 'caminho', 'perícia → engenharia → inteligência → Request'),
